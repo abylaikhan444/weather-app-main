@@ -49,12 +49,12 @@
           <legend class="header__unit-title">Precipitation</legend>
           <label class="header__unit-option">
             Millimeters (mm)
-            <input class="header__unit-radio" type="radio" name="lenght" value="km/h" checked />
+            <input class="header__unit-radio" type="radio" name="precipitation" value="mm" checked />
             <img src="./assets/images/icon-checkmark.svg" alt="" />
           </label>
           <label class="header__unit-option">
             Inches (in)
-            <input class="header__unit-radio" type="radio" name="length" value="mph" />
+            <input class="header__unit-radio" type="radio" name="precipitation" value="in" />
           </label>
         </fieldset>
       </div>
@@ -74,164 +74,168 @@
       <button class="search-btn" type="submit">Search</button>
     </form>
     <main class="main">
-      <section class="weather">
-        <div class="weather__card">
-          <div class="weather__city-info">
-            <h2 class="weather__city">Berlin, Germany</h2>
-            <p class="weather__date">Tuesday, Aug 5, 2026</p>
-          </div>
-          <div class="weather__temperature">
-            <img class="weather__info-icon" src="/assets/images/icon-sunny.webp" alt="sunny icon" />
-            <h3 class="weather__degree">20°</h3>
-          </div>
+      <div class="main__layout">
+        <div class="weather-layout">
+          <section class="weather">
+            <div class="weather__card">
+              <div class="weather__city-info">
+                <h2 class="weather__city">Berlin, Germany</h2>
+                <p class="weather__date">Tuesday, Aug 5, 2026</p>
+              </div>
+              <div class="weather__temperature">
+                <img class="weather__info-icon" src="/assets/images/icon-sunny.webp" alt="sunny icon" />
+                <h3 class="weather__degree">20°</h3>
+              </div>
+            </div>
+            <div class="weather__details">
+              <div class="weather__details-card">
+                <h4 class="weather__details-label">Feels Like</h4>
+                <p class="weather__details-value" data-weather="feels-like">18°</p>
+              </div>
+              <div class="weather__details-card">
+                <h4 class="weather__details-label">Humidity</h4>
+                <p class="weather__details-value" data-weather="humidity">46%</p>
+              </div>
+              <div class="weather__details-card">
+                <h4 class="weather__details-label">Wind</h4>
+                <p class="weather__details-value" data-weather="wind">14 km/h</p>
+              </div>
+              <div class="weather__details-card">
+                <h4 class="weather__details-label">Precipitation</h4>
+                <p class="weather__details-value" data-weather="precipitation">0 mm</p>
+              </div>
+            </div>
+          </section>
+          <section class="forecast">
+            <h2 class="forecast__title">Daily forecast</h2>
+            <div class="forecast__container">
+              <div class="forecast__box">
+                <h3 class="forecast__day">Tue</h3>
+                <img class="forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="rain icon" />
+                <div class="forecast__temperature">
+                  <span class="forecast__value">20°</span>
+                  <span class="forecast__value">14°</span>
+                </div>
+              </div>
+              <div class="forecast__box">
+                <h3 class="forecast__day">Wed</h3>
+                <img class="forecast__weather-icon" src="./assets/images/icon-drizzle.webp" alt="rain icon" />
+                <div class="forecast__temperature">
+                  <span class="forecast__value">21°</span>
+                  <span class="forecast__value">15°</span>
+                </div>
+              </div>
+              <div class="forecast__box">
+                <h3 class="forecast__day">Thu</h3>
+                <img class="forecast__weather-icon" src="./assets/images/icon-sunny.webp" alt="rain icon" />
+                <div class="forecast__temperature">
+                  <span class="forecast__value">24°</span>
+                  <span class="forecast__value">14°</span>
+                </div>
+              </div>
+              <div class="forecast__box">
+                <h3 class="forecast__day">Fri</h3>
+                <img class="forecast__weather-icon" src="./assets/images/icon-partly-cloudy.webp" alt="rain icon" />
+                <div class="forecast__temperature">
+                  <span class="forecast__value">25°</span>
+                  <span class="forecast__value">13°</span>
+                </div>
+              </div>
+              <div class="forecast__box">
+                <h3 class="forecast__day">Sat</h3>
+                <img class="forecast__weather-icon" src="./assets/images/icon-storm.webp" alt="rain icon" />
+                <div class="forecast__temperature">
+                  <span class="forecast__value">21°</span>
+                  <span class="forecast__value">15°</span>
+                </div>
+              </div>
+              <div class="forecast__box">
+                <h3 class="forecast__day">Sun</h3>
+                <img class="forecast__weather-icon" src="./assets/images/icon-snow.webp" alt="rain icon" />
+                <div class="forecast__temperature">
+                  <span class="forecast__value">25°</span>
+                  <span class="forecast__value">16°</span>
+                </div>
+              </div>
+              <div class="forecast__box">
+                <h3 class="forecast__day">Mon</h3>
+                <img class="forecast__weather-icon" src="./assets/images/icon-fog.webp" alt="rain icon" />
+                <div class="forecast__temperature">
+                  <span class="forecast__value">24°</span>
+                  <span class="forecast__value">15°</span>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-        <div class="weather__details">
-          <div class="weather__details-card">
-            <h4 class="weather__details-label">Feels Like</h4>
-            <p class="weather__details-value">18°</p>
+        <section class="hourly-forecast">
+          <div class="hourly-forecast__header">
+            <h2 class="hourly-forecast__title">Hourly Forecast</h2>
+            <button class="hourly-forecast__btn">
+              <p class="hourly-forecast__days">Tuesday</p>
+              <img class="hourly-forecast__dropdown-icon" src="./assets/images/icon-dropdown.svg" alt="dropdown icon" />
+            </button>
           </div>
-          <div class="weather__details-card">
-            <h4 class="weather__details-label">Humidity</h4>
-            <p class="weather__details-value">46%</p>
-          </div>
-          <div class="weather__details-card">
-            <h4 class="weather__details-label">Wind</h4>
-            <p class="weather__details-value">14 km/h</p>
-          </div>
-          <div class="weather__details-card">
-            <h4 class="weather__details-label">Precipitation</h4>
-            <p class="weather__details-value">0 mm</p>
-          </div>
-        </div>
-      </section>
-      <section class="forecast">
-        <h2 class="forecast__title">Daily forecast</h2>
-        <div class="forecast__container">
-          <div class="forecast__box">
-            <h3 class="forecast__day">Tue</h3>
-            <img class="forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="rain icon" />
-            <div class="forecast__temperature">
-              <span class="forecast__value">20°</span>
-              <span class="forecast__value">14°</span>
+          <div class="hourly-forecast__box">
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
+                <p class="hourly-forecast__label">3 PM</p>
+              </div>
+              <span class="hourly-forecast__value">20°</span>
+            </div>
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-fog.webp" alt="" />
+                <p class="hourly-forecast__label">4 PM</p>
+              </div>
+              <span class="hourly-forecast__value">20°</span>
+            </div>
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-snow.webp" alt="" />
+                <p class="hourly-forecast__label">5 PM</p>
+              </div>
+              <span class="hourly-forecast__value">20°</span>
+            </div>
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-storm.webp" alt="" />
+                <p class="hourly-forecast__label">6 PM</p>
+              </div>
+              <span class="hourly-forecast__value">19°</span>
+            </div>
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-sunny.webp" alt="" />
+                <p class="hourly-forecast__label">7 PM</p>
+              </div>
+              <span class="hourly-forecast__value">18°</span>
+            </div>
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
+                <p class="hourly-forecast__label">8 PM</p>
+              </div>
+              <span class="hourly-forecast__value">18°</span>
+            </div>
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
+                <p class="hourly-forecast__label">9 PM</p>
+              </div>
+              <span class="hourly-forecast__value">17°</span>
+            </div>
+            <div class="hourly-forecast__times">
+              <div class="hourly-forecast__left-side">
+                <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
+                <p class="hourly-forecast__label">10 PM</p>
+              </div>
+              <span class="hourly-forecast__value">17°</span>
             </div>
           </div>
-          <div class="forecast__box">
-            <h3 class="forecast__day">Wed</h3>
-            <img class="forecast__weather-icon" src="./assets/images/icon-drizzle.webp" alt="rain icon" />
-            <div class="forecast__temperature">
-              <span class="forecast__value">21°</span>
-              <span class="forecast__value">15°</span>
-            </div>
-          </div>
-          <div class="forecast__box">
-            <h3 class="forecast__day">Thu</h3>
-            <img class="forecast__weather-icon" src="./assets/images/icon-sunny.webp" alt="rain icon" />
-            <div class="forecast__temperature">
-              <span class="forecast__value">24°</span>
-              <span class="forecast__value">14°</span>
-            </div>
-          </div>
-          <div class="forecast__box">
-            <h3 class="forecast__day">Fri</h3>
-            <img class="forecast__weather-icon" src="./assets/images/icon-partly-cloudy.webp" alt="rain icon" />
-            <div class="forecast__temperature">
-              <span class="forecast__value">25°</span>
-              <span class="forecast__value">13°</span>
-            </div>
-          </div>
-          <div class="forecast__box">
-            <h3 class="forecast__day">Sat</h3>
-            <img class="forecast__weather-icon" src="./assets/images/icon-storm.webp" alt="rain icon" />
-            <div class="forecast__temperature">
-              <span class="forecast__value">21°</span>
-              <span class="forecast__value">15°</span>
-            </div>
-          </div>
-          <div class="forecast__box">
-            <h3 class="forecast__day">Sun</h3>
-            <img class="forecast__weather-icon" src="./assets/images/icon-snow.webp" alt="rain icon" />
-            <div class="forecast__temperature">
-              <span class="forecast__value">25°</span>
-              <span class="forecast__value">16°</span>
-            </div>
-          </div>
-          <div class="forecast__box">
-            <h3 class="forecast__day">Mon</h3>
-            <img class="forecast__weather-icon" src="./assets/images/icon-fog.webp" alt="rain icon" />
-            <div class="forecast__temperature">
-              <span class="forecast__value">24°</span>
-              <span class="forecast__value">15°</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="hourly-forecast">
-        <div class="hourly-forecast__header">
-          <h2 class="hourly-forecast__title">Hourly Forecast</h2>
-          <button class="hourly-forecast__btn">
-            <p class="hourly-forecast__days">Tuesday</p>
-            <img class="hourly-forecast__dropdown-icon" src="./assets/images/icon-dropdown.svg" alt="dropdown icon" />
-          </button>
-        </div>
-        <div class="hourly-forecast__box">
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-          <div class="hourly-forecast__times">
-            <div class="hourly-forecast__left-side">
-              <img class="hourly-forecast__weather-icon" src="./assets/images/icon-rain.webp" alt="" />
-              <p class="hourly-forecast__label">3 PM</p>
-            </div>
-            <span class="hourly-forecast__value">20°</span>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
     <!-- <footer class="attribution" style="display: none">
       Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. Coded by
@@ -239,5 +243,6 @@
     </footer> -->
 
     <script src="./js/main.js"></script>
+    <script src="./js/dropdown.js"></script>
   </body>
 </html>
