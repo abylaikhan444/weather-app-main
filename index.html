@@ -64,7 +64,7 @@
       <div class="search__field">
         <img src="./assets/images/icon-search.svg" alt="seacrh icon" />
         <input
-          id="search"
+          id="search-input"
           type="search"
           class="search__input"
           placeholder="Search for a place..."
@@ -237,6 +237,22 @@
         </section>
       </div>
     </main>
+
+    <div class="is-hidden api__error-screen">
+      <img class="error-screen__icon" src="./assets/images/icon-error.svg" alt="error icon" />
+      <h2 class="error-screen__title">Something went wrong</h2>
+      <p class="error-screen__text">
+        We couldn't connect to the server (API Error). Please try again in a few moments.
+      </p>
+      <button class="error-screen__btn">
+        <img class="error-screen__btn-icon" src="./assets/images/icon-retry.svg" alt="retry icon" />
+        Retry
+      </button>
+    </div>
+
+    <div class="notfound__error-screen is-hidden">
+      <h2>City is not found! try again</h2>
+    </div>
     <!-- <footer class="attribution" style="display: none">
       Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. Coded by
       <a href="#">Your Name Here</a>.
