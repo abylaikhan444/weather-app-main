@@ -6,15 +6,20 @@ const currentWeatherPrecipitation = document.querySelector('[data-weather="preci
 const searchForm = document.querySelector('.search');
 const searchInput = document.querySelector('#search-input');
 const cityAndCountry = document.querySelector('.weather__city');
-const searchBtn = document.querySelector('.search-btn');
+const forecastContainer = document.querySelector('.forecast__container');
 
-const errorScreen = document.querySelector('.error-screen');
+const searchBtn = document.querySelector('.search-btn');
+const retryBtn = document.querySelector('#retry-btn');
+const errorScreen = document.querySelector('.api__error-screen');
 const mainScreen = document.querySelector('.main');
 const notfoundScreen = document.querySelector('.notfound__error-screen');
 
+let lastRequestedCity = 'Almaty';
+let latestRequestId = 0;
+
 async function getData(latitude, longitude) {
   const response = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&`,
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`,
   );
   if (!response.ok) {
     const status = response.status;
@@ -24,18 +29,23 @@ async function getData(latitude, longitude) {
 }
 
 async function init() {
+  const requestId = ++latestRequestId;
+
   try {
-    await loadWeather('Almaty');
+    setLoading(true);
+    await loadWeather('Almaty', requestId);
+    if (requestId !== latestRequestId) {
+      return;
+    }
+    showScreen('main');
   } catch (error) {
-    console.error(error.message);
-    if (error.message === 'City not found') {
-      mainScreen.classList.add('is-hidden');
-      notfoundScreen.classList.remove('is-hidden');
-      errorScreen.classList.add('is-hidden');
-    } else {
-      mainScreen.classList.add('is-hidden');
-      errorScreen.classList.remove('is-hidden');
-      notfoundScreen.classList.add('is-hidden');
+    if (requestId !== latestRequestId) {
+      return;
+    }
+    handleWeatherError(error);
+  } finally {
+    if (requestId === latestRequestId) {
+      setLoading(false);
     }
   }
 }
@@ -52,6 +62,35 @@ function renderCurrentWeather(weather) {
 
 function renderCity(name) {
   cityAndCountry.textContent = `${name.city}, ${name.country} `;
+}
+
+function showScreen(screen) {
+  mainScreen.classList.add('is-hidden');
+  notfoundScreen.classList.add('is-hidden');
+  errorScreen.classList.add('is-hidden');
+
+  if (screen === 'main') {
+    mainScreen.classList.remove('is-hidden');
+  } else if (screen === 'notfound') {
+    notfoundScreen.classList.remove('is-hidden');
+  } else if (screen === 'error') {
+    errorScreen.classList.remove('is-hidden');
+  }
+}
+
+function handleWeatherError(error) {
+  console.error(error.message);
+  if (error.message === 'City not found') {
+    showScreen('notfound');
+  } else {
+    showScreen('error');
+  }
+}
+
+function setLoading(isLoading) {
+  searchBtn.disabled = isLoading;
+  retryBtn.disabled = isLoading;
+  searchBtn.textContent = isLoading ? 'Loading...' : 'Search';
 }
 
 async function getCoordinates(city) {
@@ -90,35 +129,126 @@ searchForm.addEventListener('submit', async (event) => {
   if (cityName === '') {
     return;
   }
+
+  const requestId = ++latestRequestId;
+
   try {
     console.log('Loading...');
-    searchBtn.textContent = 'Loading...';
-    searchBtn.disabled = true;
-    await loadWeather(cityName);
-    mainScreen.classList.remove('is-hidden');
-    notfoundScreen.classList.add('is-hidden');
-    errorScreen.classList.add('is-hidden');
-  } catch (error) {
-    console.error(error.message);
-    if (error.message === 'City not found') {
-      mainScreen.classList.add('is-hidden');
-      notfoundScreen.classList.remove('is-hidden');
-      errorScreen.classList.add('is-hidden');
-    } else {
-      mainScreen.classList.add('is-hidden');
-      errorScreen.classList.remove('is-hidden');
-      notfoundScreen.classList.add('is-hidden');
+    setLoading(true);
+    lastRequestedCity = cityName;
+    await loadWeather(cityName, requestId);
+    if (requestId !== latestRequestId) {
+      return;
     }
+    showScreen('main');
+  } catch (error) {
+    if (requestId !== latestRequestId) {
+      return;
+    }
+    handleWeatherError(error);
   } finally {
     console.log('Loading finished');
-    searchBtn.textContent = 'Search';
-    searchBtn.disabled = false;
+    if (requestId === latestRequestId) {
+      setLoading(false);
+    }
   }
 });
 
-async function loadWeather(city) {
+retryBtn.addEventListener('click', async () => {
+  const requestId = ++latestRequestId;
+
+  try {
+    setLoading(true);
+    await loadWeather(lastRequestedCity, requestId);
+    if (requestId !== latestRequestId) {
+      return;
+    }
+    showScreen('main');
+  } catch (error) {
+    if (requestId !== latestRequestId) {
+      return;
+    }
+    handleWeatherError(error);
+  } finally {
+    if (requestId === latestRequestId) {
+      setLoading(false);
+    }
+  }
+});
+
+function renderDailyForecast(daily) {
+  forecastContainer.innerHTML = '';
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    timeZone: 'UTC',
+  });
+  for (let i = 0; i < daily.time.length; i++) {
+    const day = {
+      date: daily.time[i],
+      minTemp: daily.temperature_2m_min[i],
+      maxTemp: daily.temperature_2m_max[i],
+      weatherCode: daily.weather_code[i],
+    };
+    const card = document.createElement('div');
+    const forecastTitle = document.createElement('h3');
+    const forecastTemperatures = document.createElement('div');
+    const forecastSpanMin = document.createElement('span');
+    const forecastSpanMax = document.createElement('span');
+    const iconImage = document.createElement('img');
+
+    forecastTitle.classList.add('forecast__day');
+    card.classList.add('forecast__box');
+    forecastTemperatures.classList.add('forecast__temperature');
+    forecastSpanMax.classList.add('forecast__value');
+    forecastSpanMin.classList.add('forecast__value');
+    iconImage.classList.add('forecast__weather-icon');
+
+    forecastTitle.textContent = formatter.format(new Date(day.date));
+    forecastSpanMin.textContent = `${Math.round(day.minTemp)}°`;
+    forecastSpanMax.textContent = `${Math.round(day.maxTemp)}°`;
+
+    iconImage.src = getWeatherIcon(day.weatherCode);
+    iconImage.alt = '';
+
+    card.append(forecastTitle);
+    card.append(iconImage);
+    forecastTemperatures.append(forecastSpanMax);
+    forecastTemperatures.append(forecastSpanMin);
+    card.append(forecastTemperatures);
+    forecastContainer.append(card);
+    console.log(day);
+  }
+}
+
+function getWeatherIcon(weatherCode) {
+  if (weatherCode === 0) {
+    return './assets/images/icon-sunny.webp';
+  } else if (weatherCode === 1 || weatherCode === 2) {
+    return './assets/images/icon-partly-cloudy.webp';
+  } else if (weatherCode === 3) {
+    return './assets/images/icon-overcast.webp';
+  } else if (weatherCode === 45 || weatherCode === 48) {
+    return './assets/images/icon-fog.webp';
+  } else if (weatherCode === 51 || weatherCode === 53 || weatherCode === 55) {
+    return './assets/images/icon-drizzle.webp';
+  } else if (weatherCode === 61 || weatherCode === 63 || weatherCode === 65) {
+    return './assets/images/icon-rain.webp';
+  } else if (weatherCode === 71 || weatherCode === 73 || weatherCode === 75) {
+    return './assets/images/icon-snow.webp';
+  } else if (weatherCode === 95 || weatherCode === 96 || weatherCode === 99) {
+    return './assets/images/icon-storm.webp';
+  }
+  return './assets/images/icon-overcast.webp';
+}
+
+async function loadWeather(city, requestId) {
   const weatherInfo = await getCityInfo(city);
   const cityWeather = await getData(weatherInfo.latitude, weatherInfo.longitude);
+
+  if (requestId !== latestRequestId) {
+    return;
+  }
+  renderDailyForecast(cityWeather.daily);
   renderCity(weatherInfo);
   console.log(cityWeather);
   renderCurrentWeather(cityWeather.current);

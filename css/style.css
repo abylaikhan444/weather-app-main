@@ -323,7 +323,7 @@ body {
 
 /* ERROR LAYOUT */
 
-.error-screen {
+.api__error-screen {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -331,7 +331,6 @@ body {
 }
 .error-screen__icon {
   width: 30px;
-
 }
 .error-screen__title {
   color: #fff;
@@ -340,7 +339,6 @@ body {
 .error-screen__text {
   color: var(--dropdown-title-font-color);
   font-size: 1.2rem;
-
 }
 .error-screen__btn {
   display: flex;
