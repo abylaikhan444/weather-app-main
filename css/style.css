@@ -294,6 +294,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-height: 550px;
+  overflow-y: auto;
 }
 .hourly-forecast__times {
   background-color: var(--hourly-forecast-times-background);

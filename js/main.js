@@ -7,7 +7,9 @@ const searchForm = document.querySelector('.search');
 const searchInput = document.querySelector('#search-input');
 const cityAndCountry = document.querySelector('.weather__city');
 const forecastContainer = document.querySelector('.forecast__container');
+const hourlyContainer = document.querySelector('.hourly-forecast__box');
 
+const hourlyBtn = document.querySelector('.hourly-forecast__btn');
 const searchBtn = document.querySelector('.search-btn');
 const retryBtn = document.querySelector('#retry-btn');
 const errorScreen = document.querySelector('.api__error-screen');
@@ -16,10 +18,11 @@ const notfoundScreen = document.querySelector('.notfound__error-screen');
 
 let lastRequestedCity = 'Almaty';
 let latestRequestId = 0;
+let weatherData = null;
 
 async function getData(latitude, longitude) {
   const response = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`,
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7&hourly=temperature_2m,weather_code`,
   );
   if (!response.ok) {
     const status = response.status;
@@ -216,7 +219,6 @@ function renderDailyForecast(daily) {
     forecastTemperatures.append(forecastSpanMin);
     card.append(forecastTemperatures);
     forecastContainer.append(card);
-    console.log(day);
   }
 }
 
@@ -241,6 +243,59 @@ function getWeatherIcon(weatherCode) {
   return './assets/images/icon-overcast.webp';
 }
 
+function getHourlyForDay(hourly, selectedDay) {
+  const result = [];
+
+  for (let i = 0; i < hourly.time.length; i++) {
+    if (hourly.time[i].startsWith(selectedDay)) {
+      result.push({
+        time: hourly.time[i],
+        temperature: hourly.temperature_2m[i],
+        weatherCode: hourly.weather_code[i],
+      });
+    }
+  }
+
+  return result;
+}
+
+function renderHourlyForecast(hours) {
+  hourlyContainer.innerHTML = '';
+
+  for (let i = 0; i < hours.length; i++) {
+    const hourlyCard = document.createElement('div');
+    const hourlyCardLeft = document.createElement('div');
+    const hourlyIcon = document.createElement('img');
+    const hourlyLabel = document.createElement('p');
+    const hourlyValue = document.createElement('span');
+
+    hourlyCard.classList.add('hourly-forecast__times');
+    hourlyCardLeft.classList.add('hourly-forecast__left-side');
+    hourlyIcon.classList.add('hourly-forecast__weather-icon');
+    hourlyLabel.classList.add('hourly-forecast__label');
+    hourlyValue.classList.add('hourly-forecast__value');
+
+    hourlyIcon.src = getWeatherIcon(hours[i].weatherCode);
+    hourlyIcon.alt = '';
+
+    hourlyLabel.textContent = hours[i].time.slice(11, 16);
+    hourlyValue.textContent = `${Math.round(hours[i].temperature)}°`;
+
+    hourlyCardLeft.append(hourlyIcon);
+    hourlyCardLeft.append(hourlyLabel);
+    hourlyCard.append(hourlyCardLeft);
+    hourlyCard.append(hourlyValue);
+    hourlyContainer.append(hourlyCard);
+  }
+}
+
+hourlyBtn.addEventListener('click', () => {
+  if (weatherData === null) {
+    return;
+  }
+  console.log(weatherData.daily.time);
+});
+
 async function loadWeather(city, requestId) {
   const weatherInfo = await getCityInfo(city);
   const cityWeather = await getData(weatherInfo.latitude, weatherInfo.longitude);
@@ -248,8 +303,14 @@ async function loadWeather(city, requestId) {
   if (requestId !== latestRequestId) {
     return;
   }
+
+  weatherData = cityWeather;
+  // console.log(cityWeather);
+  const selectedDay = cityWeather.daily.time[0];
+  const hours = getHourlyForDay(cityWeather.hourly, selectedDay);
+  renderHourlyForecast(hours);
+
   renderDailyForecast(cityWeather.daily);
   renderCity(weatherInfo);
-  console.log(cityWeather);
   renderCurrentWeather(cityWeather.current);
 }
