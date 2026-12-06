@@ -266,12 +266,6 @@ body {
   padding: 20px 10px;
   border-radius: 18px;
 }
-.hourly-forecast__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
 .hourly-forecast__title {
   color: #fff;
   font-weight: 500;
@@ -321,6 +315,35 @@ body {
   font-size: 1.1rem;
   color: #fff;
   font-weight: 200;
+}
+.hourly-forecast__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  position: relative;
+}
+.hourly-forecast__dropdown {
+  position: absolute;
+  background-color: var(--dropdown-background-color);
+  top: calc(100% + 10px);
+  right: 0;
+  padding: 5px;
+  border: 1px solid var(--forecast-border-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 99;
+}
+.hourly-forecast__day {
+  padding: 10px 30px 10px 10px;
+  border-radius: 8px;
+  text-align: left;
+  color: #fff;
+}
+.hourly-forecast__day:hover {
+  background-color: var(--dropdown-option-background-color);
 }
 
 /* ERROR LAYOUT */
@@ -391,6 +414,7 @@ body {
     width: 250px;
     padding: 10px;
     border-radius: 12px;
+    z-index: 99;
   }
 
   .header__switch-btn {

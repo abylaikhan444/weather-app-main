@@ -8,6 +8,8 @@ const searchInput = document.querySelector('#search-input');
 const cityAndCountry = document.querySelector('.weather__city');
 const forecastContainer = document.querySelector('.forecast__container');
 const hourlyContainer = document.querySelector('.hourly-forecast__box');
+const hourlyDropdown = document.querySelector('.hourly-forecast__dropdown');
+const hourlyDayLabel = document.querySelector('.hourly-forecast__days');
 
 const hourlyBtn = document.querySelector('.hourly-forecast__btn');
 const searchBtn = document.querySelector('.search-btn');
@@ -259,6 +261,38 @@ function getHourlyForDay(hourly, selectedDay) {
   return result;
 }
 
+function renderDayOptions(dates) {
+  hourlyDropdown.innerHTML = '';
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    timeZone: 'UTC',
+  });
+  for (let i = 0; i < dates.length; i++) {
+    const hourlyVariantBtn = document.createElement('button');
+
+    hourlyVariantBtn.classList.add('hourly-forecast__day');
+
+    hourlyVariantBtn.textContent = formatter.format(new Date(dates[i]));
+
+    hourlyDropdown.append(hourlyVariantBtn);
+
+    hourlyVariantBtn.dataset.date = dates[i];
+  }
+  console.log(dates);
+}
+
+hourlyDropdown.addEventListener('click', (event) => {
+  const clickedBtn = event.target.closest('.hourly-forecast__day');
+  if (!clickedBtn || !weatherData) {
+    return;
+  }
+  const btnDate = clickedBtn.dataset.date;
+  const hours = getHourlyForDay(weatherData.hourly, btnDate);
+  renderHourlyForecast(hours);
+  hourlyDayLabel.textContent = clickedBtn.textContent;
+  hourlyDropdown.classList.add('is-hidden');
+});
+
 function renderHourlyForecast(hours) {
   hourlyContainer.innerHTML = '';
 
@@ -303,14 +337,20 @@ async function loadWeather(city, requestId) {
   if (requestId !== latestRequestId) {
     return;
   }
-
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    timeZone: 'UTC',
+  });
   weatherData = cityWeather;
   // console.log(cityWeather);
   const selectedDay = cityWeather.daily.time[0];
+  hourlyDayLabel.textContent = formatter.format(new Date(selectedDay));
   const hours = getHourlyForDay(cityWeather.hourly, selectedDay);
   renderHourlyForecast(hours);
 
   renderDailyForecast(cityWeather.daily);
   renderCity(weatherInfo);
   renderCurrentWeather(cityWeather.current);
+  renderDayOptions(cityWeather.daily.time);
+  // console.log(cityWeather.daily.time);
 }
