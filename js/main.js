@@ -10,6 +10,7 @@ const forecastContainer = document.querySelector('.forecast__container');
 const hourlyContainer = document.querySelector('.hourly-forecast__box');
 const hourlyDropdown = document.querySelector('.hourly-forecast__dropdown');
 const hourlyDayLabel = document.querySelector('.hourly-forecast__days');
+const currentWeatherIcon = document.querySelector('.weather__info-icon');
 
 const hourlyBtn = document.querySelector('.hourly-forecast__btn');
 const searchBtn = document.querySelector('.search-btn');
@@ -24,12 +25,13 @@ let weatherData = null;
 
 async function getData(latitude, longitude) {
   const response = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7&hourly=temperature_2m,weather_code`,
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7&hourly=temperature_2m,weather_code`,
   );
   if (!response.ok) {
     const status = response.status;
     throw new Error(`Error: ${status}`);
   }
+
   return await response.json();
 }
 
@@ -63,6 +65,7 @@ function renderCurrentWeather(weather) {
   currentWeatherFeels.textContent = `${Math.round(weather.apparent_temperature)}°`;
   currentWeatherWind.textContent = `${weather.wind_speed_10m} km/h`;
   currentWeatherPrecipitation.textContent = `${weather.precipitation} mm`;
+  currentWeatherIcon.src = `${getWeatherIcon(weather.weather_code)}`;
 }
 
 function renderCity(name) {
