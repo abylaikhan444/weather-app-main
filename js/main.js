@@ -11,6 +11,7 @@ const hourlyContainer = document.querySelector('.hourly-forecast__box');
 const hourlyDropdown = document.querySelector('.hourly-forecast__dropdown');
 const hourlyDayLabel = document.querySelector('.hourly-forecast__days');
 const currentWeatherIcon = document.querySelector('.weather__info-icon');
+const currentWeatherTime = document.querySelector('.weather__date');
 
 const hourlyBtn = document.querySelector('.hourly-forecast__btn');
 const searchBtn = document.querySelector('.search-btn');
@@ -60,12 +61,21 @@ async function init() {
 init();
 
 function renderCurrentWeather(weather) {
+  const date = new Date(weather.time.slice(0, 10));
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
   currentWeatherTemperature.textContent = `${Math.round(weather.temperature_2m)}°`;
   currentWeatherHumidity.textContent = `${weather.relative_humidity_2m}%`;
   currentWeatherFeels.textContent = `${Math.round(weather.apparent_temperature)}°`;
   currentWeatherWind.textContent = `${weather.wind_speed_10m} km/h`;
   currentWeatherPrecipitation.textContent = `${weather.precipitation} mm`;
   currentWeatherIcon.src = `${getWeatherIcon(weather.weather_code)}`;
+  currentWeatherTime.textContent = formatter.format(new Date(date));
 }
 
 function renderCity(name) {
